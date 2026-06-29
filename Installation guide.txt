@@ -1,0 +1,58 @@
+============================================================
+RMG-Py (pdep_spin_39) Docker Installation
+============================================================
+
+1. Docker image build
+
+cd C:\clean
+
+docker build --no-cache -t rmg-pdep-spin-clean .
+
+------------------------------------------------------------
+
+2. Run container
+
+docker run --name rmgspin_clean ^
+-v "C:\clean\myrmgfiles:/rmg/RMG-Py/myrmgfiles" ^
+-p 8888:8888 ^
+-it rmg-pdep-spin-clean
+
+------------------------------------------------------------
+
+3. Activate conda environment
+
+source /miniconda/etc/profile.d/conda.sh
+
+conda activate rmg_env
+
+------------------------------------------------------------
+
+4. Compile RMG (only once per container)
+
+make -j$(nproc)
+
+------------------------------------------------------------
+
+5. Run RMG
+
+python rmg.py myrmgfiles/test/input.py
+
+============================================================
+Useful Docker commands
+============================================================
+
+# Exit container
+exit
+
+# Restart existing container (keeps compiled files)
+docker start -ai rmgspin_clean
+
+# Save current compiled container as a new image
+docker commit rmgspin_clean rmg-pdep-spin-ready
+
+# Run a new container from the compiled image
+docker run --name run1 ^
+-v "C:\clean\myrmgfiles:/rmg/RMG-Py/myrmgfiles" ^
+-p 8888:8888 ^
+-it rmg-pdep-spin-ready
+
